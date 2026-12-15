@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To My Roze ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 25%,#641b29 0,#3b0c17 52%,#21070e 100%);color:#fff8ed;font-family:Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{width:min(560px,100%);text-align:center;position:relative;z-index:1}
+.kicker{font-family:Georgia,serif;font-style:italic;letter-spacing:2px;color:#f4c9c7;font-size:18px;margin-bottom:22px}
+.envelope{position:relative;width:min(470px,92vw);height:290px;margin:0 auto 26px;cursor:pointer;filter:drop-shadow(0 18px 22px #160309aa);perspective:1000px}
+.env-back{position:absolute;inset:0;background:#e9dfc5;border-radius:7px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f8f0db,#e7dcc0);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:7px}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#fff7e4,#e9dfc7);clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transition:transform 1s ease;z-index:4;border-radius:7px}
+.env-label{position:absolute;z-index:5;top:22%;left:0;right:0;color:#70212d;font:italic 30px Georgia,serif;direction:ltr}
+.seal{position:absolute;z-index:6;left:50%;top:59%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bd4a5c,#741321 62%,#4d0915);border:5px ridge #a94b57;box-shadow:0 4px 10px #4a0b18aa;color:#f6c6c7;font:italic 24px Georgia,serif;display:grid;place-items:center;transition:opacity .5s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0;pointer-events:none}
+.hint{color:#e6bfc0;font:italic 17px Georgia,serif;direction:ltr;margin-bottom:18px}
+.message{display:none;background:#fff8e9;color:#55202a;border-radius:16px;padding:24px 22px;box-shadow:0 14px 40px #10020888;line-height:2;font-size:17px;animation:appear .8s ease}
+.message.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.message h2{font:italic 30px Georgia,serif;color:#8b2638;direction:ltr;margin:0 0 12px}
+.signature{font:italic 22px Georgia,serif;color:#8b2638;direction:ltr;margin-top:14px}
+.small{font-size:13px;color:#e6bfc0;margin-top:22px}
+button{border:1px solid #e8bfc0;background:#7e1d30;color:#fff8ed;padding:11px 20px;border-radius:24px;font-size:15px;margin-top:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <div class="kicker">A little surprise for someone special</div>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
+    <div class="env-back"></div><div class="env-front"></div>
+    <div class="env-label">To My Roze</div>
+    <div class="flap"></div>
+    <div class="seal">R</div>
+  </div>
+  <div class="hint" id="hint">tap the seal 💌</div>
+  <section class="message" id="message">
+    <h2>Happy New Year, Roze ❤️</h2>
+    <p>يا روزتي الحلوة، سنة جديدة بتبدأ، وأجمل حاجة نفسي تفضل معايا فيها هي إنتِ.</p>
+    <p>كل سنة وإنتِ ضحكتي الحلوة، ودلع قلبي، وأجمل صدفة وأحلى نصيب. يا رب أيامك كلها تبقى فرحة وراحة بال، وأفضل دايمًا سبب في ابتسامتك، وأكون جنبك في كل سنة جاية.</p>
+    <p>بحبك يا روزتي، ويا رب كل سنة جديدة تقرّبنا من أحلامنا وتخلّي حكايتنا أحلى وأحلى. ❤️</p>
+    <div class="signature">Forever yours 💋</div>
+  </section>
+  <div class="small">Made with love, just for Roze ✨</div>
+  <button id="again" type="button" style="display:none">اقفلي المفاجأة وافتحيها تاني ❤️</button>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(6+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*12)+'s';snow.appendChild(f)}
+const env=document.getElementById('envelope'),msg=document.getElementById('message'),hint=document.getElementById('hint'),again=document.getElementById('again');
+function openLetter(){env.classList.add('open');hint.style.display='none';setTimeout(()=>{msg.classList.add('show');again.style.display='inline-block'},650)}
+env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+again.addEventListener('click',()=>{env.classList.remove('open');msg.classList.remove('show');hint.style.display='block';again.style.display='none'});
+</script>
+</body>
+</html>
